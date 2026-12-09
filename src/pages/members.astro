@@ -146,7 +146,7 @@ undergradProjects.forEach((p) => p.names.forEach((n) => { if (!seen.has(n)) { se
       <div class="mosaic">
         {gallery.map((g, i) => (
           <button type="button" class="tile zoom" data-i={i} data-kind={g.kind} aria-label={g.cap} style={`background:${g.bg};grid-column:span ${g.col};grid-row:span ${g.row}`}>
-            <img src={u(g.img)} alt="" loading="lazy" />
+            <img src={u(g.img)} alt="" loading="lazy" style={g.pos ? `object-position:${g.pos}` : undefined} />
             {g.kind === 'video' && <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1F2622"><path d="M8 5v14l11-7z"></path></svg></span>}
             <span class="tile-cap">{g.cap}</span>
           </button>

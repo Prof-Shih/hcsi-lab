@@ -368,6 +368,8 @@
     "專題成果展": "Project showcase",
     "實驗室一日 vlog": "A day in the lab (vlog)",
     "聚餐・畢業典禮": "Dinners & graduation",
+    "實驗室聚餐": "Lab dinner",
+    "畢業典禮": "Graduation",
     "大家的照片、影片放進 src/data/gallery.json 就會出現在這裡。": "Photos and videos added to src/data/gallery.json will appear here.",
     "畢業碩士": "M.S. alumni",
     "16 位": "16",

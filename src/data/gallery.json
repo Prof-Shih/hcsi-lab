@@ -1,5 +1,14 @@
 [
    {
+      "cap" : "實驗室聚餐",
+      "col" : 2,
+      "bg" : "#5A4570",
+      "img" : "/images/lab-dinner.jpg",
+      "row" : 2,
+      "pos" : "center 35%",
+      "kind" : "photo"
+   },
+   {
       "cap" : "臭臭的",
       "col" : 1,
       "bg" : "#2F3B36",
@@ -16,7 +25,7 @@
       "img" : ""
    },
    {
-      "col" : 2,
+      "col" : 1,
       "img" : "/images/puzzle.jpg",
       "bg" : "#2B2B2B",
       "cap" : "機械手臂拼圖 Demo",
@@ -80,7 +89,7 @@
       "col" : 1
    },
    {
-      "cap" : "聚餐・畢業典禮",
+      "cap" : "畢業典禮",
       "col" : 2,
       "bg" : "#5A4570",
       "img" : "",
