@@ -144,7 +144,9 @@ const masterCats = [
   { re: /邊緣裝置推論/, tag: '機器人與邊緣 AI', imgs: ['/images/theses/tu-edge-devices.jpg'], bg: '#3E4A5A' },
   { re: /手套/, tag: '智慧運動穿戴', imgs: ['/images/glove.jpg', '/images/glove2.jpg'], bg: '#5C4A37' },
   { re: /球棒/, tag: '智慧運動穿戴', imgs: ['/images/bat.jpg', '/images/bat-structure.jpg'], bg: '#5C4A37' },
-  { re: /FSR|壓力感測/, tag: '智慧運動穿戴', imgs: ['/images/baseball.jpg', '/images/ball-exploded.jpg', '/images/ball-module.jpg'], bg: '#5C4A37' },
+  // 老師 2026/12/11 確認：baseball.jpg 是古鴻軒的成果，不能分配給鄭敏鎧的 FSR 論文。
+  { re: /^棒球壓力感測無線傳輸原型設計與資料分析$/, tag: '智慧運動穿戴', imgs: ['/images/baseball.jpg'], bg: '#5C4A37' },
+  { re: /FSR|壓力感測/, tag: '智慧運動穿戴', imgs: [], bg: '#5C4A37' },
   { re: /棒球/, tag: '智慧運動穿戴', imgs: [], bg: '#5C4A37' },
   { re: /球衣|軌跡/, tag: '運動影像分析', imgs: [], bg: '#2F3B36' },
   { re: /拼圖|機械/, tag: '機器人與邊緣 AI', imgs: ['/images/arm.jpg'], bg: '#3E4A5A' },
