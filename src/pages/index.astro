@@ -4,12 +4,18 @@ import Layout from '../layouts/Layout.astro';
 import home from '../data/home.json';
 import { NAV } from '../config/nav';
 import { getSite, getTopics, getNews, getCounts, ym } from '../lib';
+import { render } from 'astro:content';
 
 const [site, allTopics, news, counts] = await Promise.all([getSite(), getTopics(), getNews(), getCounts()]);
 
 // 首頁只放前 6 個主題（依 research 的 order）
 const topics = allTopics.slice(0, 6);
 const latestNews = news.slice(0, 3);
+const highlightedNewsIds = ['2026-12-11-cmc-special-issue', '2026-12-05-tu-rui-qi-thesis-award'];
+const highlightedNews = await Promise.all(highlightedNewsIds.flatMap((id) => {
+  const entry = news.find((item) => item.id === id);
+  return entry ? [render(entry)] : [];
+}));
 const strip = [...home.strip, ...home.strip];
 ---
 <Layout title="首頁" active={NAV.home}>
@@ -79,6 +85,12 @@ const strip = [...home.strip, ...home.strip];
             <div class="browser-view"><iframe src="https://prof-shih.github.io/ai-sports26/" title="AI-Sports 2026 官網" loading="lazy" tabindex="-1"></iframe></div>
           </div>
         </article>
+        {highlightedNews.length > 0 && <article class="hl-card hl-news" aria-labelledby="highlight-news-title">
+          <h3 id="highlight-news-title">News</h3>
+          <ul>
+            {highlightedNews.map(({ Content }) => <li><Content /></li>)}
+          </ul>
+        </article>}
         <article class="hl-card hl-tv">
           <button type="button" class="yt" data-yt="fmkriprPADo" aria-label="播放：愛爾達電視報導 台灣棒球農場團隊開發智慧訓練器材">
             <img src="https://i.ytimg.com/vi/fmkriprPADo/hqdefault.jpg" alt="" loading="lazy" />
@@ -233,9 +245,17 @@ const strip = [...home.strip, ...home.strip];
   .hl { background: var(--hl); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .hl-inner { padding-top: 56px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px; }
   .hl-sub { font-family: var(--latin); font-size: 13px; letter-spacing: .12em; color: var(--accent-ink); }
-  .hl-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .hl-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "workshop media" "workshop join" "news news"; gap: 16px; }
   .hl-card { position: relative; border-radius: 8px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-  .hl-ws { grid-row: span 2; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; padding: 28px; align-items: center; }
+  .hl-ws { grid-area: workshop; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; padding: 28px; align-items: center; }
+  .hl-news { grid-area: news; padding: 24px 28px; }
+  .hl-news h3 { margin: 0; font-family: var(--display); font-size: 26px; }
+  .hl-news ul { margin: 16px 0 0; padding-left: 22px; }
+  .hl-news li { padding-left: 4px; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+  .hl-news li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .hl-news :global(p) { margin: 0 0 6px; }
+  .hl-news :global(p:last-child) { margin-bottom: 0; }
+  .hl-news :global(a) { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
   .hl-ws h3 { font-family: var(--serif); font-size: 30px; margin: 12px 0 8px; line-height: 1.3; }
   .hl-ws p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
   .count { display: flex; align-items: baseline; gap: 10px; margin: 20px 0; }
@@ -249,12 +269,12 @@ const strip = [...home.strip, ...home.strip];
   .browser-bar span { margin-left: 8px; }
   .browser-view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
   .browser-view iframe { position: absolute; left: 0; top: 0; width: 200%; height: 200%; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
-  .hl-tv { display: flex; flex-direction: column; }
+  .hl-tv { grid-area: media; display: flex; flex-direction: column; }
   .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; }
   .yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
   .hl-tv-text { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .hl-tv-text a { color: var(--accent-ink); font-size: 14px; }
-  .hl-join { padding: 22px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #A0703F, #C08B5C); border: 0; color: #fff; font-size: 15px; }
+  .hl-join { grid-area: join; padding: 22px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, #A0703F, #C08B5C); border: 0; color: #fff; font-size: 15px; }
   .hl-join:hover { color: #fff; }
   .join-big { font-family: var(--display); font-size: 44px; line-height: 1.05; }
   .join-go { margin-top: auto; color: #FBE9D6; font-size: 14px; }
@@ -304,12 +324,12 @@ const strip = [...home.strip, ...home.strip];
   .cta-box { flex: 1 1 360px; min-width: 0; background: var(--pine); color: #F2EFE8; border-radius: 4px; padding: 36px; display: flex; flex-direction: column; gap: 16px; align-self: flex-start; }
 
   @media (max-width: 1023px) {
-    .hl-grid { grid-template-columns: 1fr; }
-    .hl-ws { grid-row: auto; grid-template-columns: 1fr; }
+    .hl-grid { grid-template-columns: 1fr; grid-template-areas: "workshop" "news" "media" "join"; }
+    .hl-ws { grid-template-columns: 1fr; }
     .browser { transform: none; }
   }
   @media (max-width: 767px) {
-    .hl-ws { padding: 20px; }
+    .hl-ws, .hl-news { padding: 20px; }
     .count-num { font-size: 56px; }
     .home-grid { padding-top: 48px; padding-bottom: 72px; }
     .home-title .lab { font-size: 56px; }
