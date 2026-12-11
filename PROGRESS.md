@@ -3,7 +3,7 @@
 給所有 AI 助理與成員：**開工前讀這份，做完一件事就更新**。時間一律台灣時間（`TZ=UTC-8 date '+%Y-%m-%d %H:%M'`）。
 Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「做到哪、為什麼這樣做、卡在哪」。
 
-最後更新：2026-12-11 11:30（Codex）
+最後更新：2026-12-11 11:42（Codex）
 
 ## 現況
 
@@ -36,7 +36,8 @@ Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「
 
 | PR | 日期 | 內容 |
 |---|---|---|
-| 本次更新 | 12-11 | 首頁 Highlights 新增 News 條列，宣傳 CMC 特刊客座編輯及涂睿奇碩論佳作，標示 12/11 與 12/5；英文同步，使用者確認發布 |
+| 本次更新 | 12-11 | 研究所頁修正古鴻軒、鄭敏鎧碩論配圖，國際合作新增 University of Washington 與 University at Albany - SUNY；使用者確認一起發布 |
+| #20 | 12-11 | 首頁 Highlights 新增 News 條列，宣傳 CMC 特刊客座編輯及涂睿奇碩論佳作，標示 12/11 與 12/5；英文同步，已部署 |
 | 直推 | 12-03 | 榮譽與獎項新增民生電子學會碩博士論文佳作：2024 鄭宇昌、2026 涂睿奇，中英文同步 |
 | #1 | 11-02 | 網址改 prof-shih.github.io；CONTRIBUTING、TEACHER_REQUIREMENTS、CODEOWNERS、一鍵回滾、PR 建置檢查 |
 | #2 | 11-02 | 多人協作：pre-push 建置、Issue 認領、衝突規則 |
@@ -71,6 +72,12 @@ Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「
 ## 進度紀錄
 
 新的放最上面：`- YYYY-MM-DD HH:mm <誰>：<做了什麼>（#issue／PR）`
+
+- 2026-12-11 11:42 Codex：使用者確認一起發布研究所頁碩論配圖修正與兩所國際合作學校。已確認 main 最新，完整建置 43 頁、中英文顯示及桌機／手機檢查通過，準備合併並部署至 GitHub Pages。
+
+- 2026-12-11 11:41 Codex：依使用者指示，在研究所頁「國際合作」卡片新增 USA · University of Washington 與 USA · University at Albany - SUNY，保留既有合作學校與 Workshop。中英文共用英文校名，完整建置 43 頁通過；Playwright 確認 1440px／390px 排版、兩所校名與英文標題正常，沒有文字超出卡片或頁面橫向溢出。與前項碩論配圖修正一起保留於工作分支，尚未提交或推送。
+
+- 2026-12-11 11:39 Codex：依使用者指正修正 `/graduate/#theses` 的成果圖歸屬，將 `baseball.jpg` 固定配給古鴻軒〈棒球壓力感測無線傳輸原型設計與資料分析〉，移除該卡片原有 `ball-exploded.jpg`；鄭敏鎧的 FSR 論文不再誤用古鴻軒照片，顯示既有分類色塊。僅更改碩論配圖規則，圖片檔案與其他頁面用途保留。完整建置 43 頁通過，Playwright 確認中英文兩張卡片配圖與全數 16 張卡片正常，尚未提交或推送。前次 News 更新已經 PR #20 合併並由 GitHub Pages 成功部署。
 
 - 2026-12-11 11:30 Codex：使用者確認發布本次 News 更新；已檢查特刊與論文獲獎消息日期、完整中英文內容與手機版，完整建置 43 頁通過，準備合併至 main 並由 GitHub Pages 部署。
 
