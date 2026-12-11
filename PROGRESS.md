@@ -3,7 +3,7 @@
 給所有 AI 助理與成員：**開工前讀這份，做完一件事就更新**。時間一律台灣時間（`TZ=UTC-8 date '+%Y-%m-%d %H:%M'`）。
 Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「做到哪、為什麼這樣做、卡在哪」。
 
-最後更新：2026-12-11 11:42（Codex）
+最後更新：2026-12-11 12:59（Codex）
 
 ## 現況
 
@@ -36,7 +36,8 @@ Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「
 
 | PR | 日期 | 內容 |
 |---|---|---|
-| 本次更新 | 12-11 | 研究所頁修正古鴻軒、鄭敏鎧碩論配圖，國際合作新增 University of Washington 與 University at Albany - SUNY；使用者確認一起發布 |
+| 本次更新 | 12-11 | 研究所頁國際合作工作坊名稱改為 IEEE BigData AI-Sports Workshop，說明中英文同步；使用者確認發布 |
+| #21 | 12-11 | 研究所頁修正古鴻軒、鄭敏鎧碩論配圖，國際合作新增 University of Washington 與 University at Albany - SUNY；已部署 |
 | #20 | 12-11 | 首頁 Highlights 新增 News 條列，宣傳 CMC 特刊客座編輯及涂睿奇碩論佳作，標示 12/11 與 12/5；英文同步，已部署 |
 | 直推 | 12-03 | 榮譽與獎項新增民生電子學會碩博士論文佳作：2024 鄭宇昌、2026 涂睿奇，中英文同步 |
 | #1 | 11-02 | 網址改 prof-shih.github.io；CONTRIBUTING、TEACHER_REQUIREMENTS、CODEOWNERS、一鍵回滾、PR 建置檢查 |
@@ -72,6 +73,10 @@ Issue 的即時狀態以 `gh issue list --state all` 為準；這份記的是「
 ## 進度紀錄
 
 新的放最上面：`- YYYY-MM-DD HH:mm <誰>：<做了什麼>（#issue／PR）`
+
+- 2026-12-11 12:59 Codex：使用者確認發布國際合作卡片的 IEEE BigData 工作坊名稱與中英文說明更新。已同步 main，前次完整建置 43 頁及中英文頁面檢查通過，準備合併至 main 並由 GitHub Pages 部署。
+
+- 2026-12-11 12:57 Codex：依使用者要求，將研究所頁「國際合作」卡片內的 IEEE ICME AI-Sports Workshop 改為 IEEE BigData AI-Sports Workshop，說明文字同步改為透過該工作坊進行國際學術交流，並更新英文譯文。完整建置 43 頁通過；Playwright 確認中英文卡片名稱及說明都使用 BigData，手機版無橫向溢出。尚未提交或推送。前次碩論配圖及合作學校更新已由 PR #21 合併並部署成功。
 
 - 2026-12-11 11:42 Codex：使用者確認一起發布研究所頁碩論配圖修正與兩所國際合作學校。已確認 main 最新，完整建置 43 頁、中英文顯示及桌機／手機檢查通過，準備合併並部署至 GitHub Pages。
 
