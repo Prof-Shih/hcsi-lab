@@ -1,0 +1,90 @@
+---
+// 課程專題第 5 組「打瞌睡偵測」的狀態示意圖（依報告的判斷規則重新繪製，取代露臉的實測截圖）
+interface Props { state: string; tall?: boolean }
+const { state, tall = false } = Astro.props;
+const INFO: Record<string, { c: string; name: string; why: string }> = {
+  awake: { c: '#2F7D55', name: '清醒', why: '眼睛睜開' },
+  phone: { c: '#6F539E', name: '滑手機', why: '偵測到手機' },
+  nod: { c: '#B8402F', name: '打瞌睡', why: '沒有手機' },
+  closed: { c: '#B8402F', name: '打瞌睡', why: '一直閉眼' },
+  blink: { c: '#B8402F', name: '打瞌睡', why: '頻繁閉眼' },
+};
+const { c, name, why } = INFO[state];
+const down = state === 'phone' || state === 'nod';
+// 低頭時鼻子下降、耳朵相對眼睛上移（報告的判斷依據）
+const eye = down ? 150 : 124, nose = down ? 170 : 142, ear = down ? 128 : 128;
+---
+<div class:list={['scene', state, { tall }]} style={`--c:${c}`}>
+  <div class="status"><b>{name}</b><span>{why}</span></div>
+  <svg viewBox={tall ? '50 30 300 300' : '20 38 360 212'} preserveAspectRatio={tall ? 'xMidYMax slice' : 'xMidYMin slice'} aria-hidden="true">
+    <path d="M92 330 C92 236 128 206 176 200 L224 200 C272 206 308 236 308 330Z" fill="#FBFAF6" stroke="#D8D0C2" stroke-width="2" />
+    <rect x="182" y="168" width="36" height="42" rx="14" fill="#DDAF8C" />
+    <line x1="124" y1="224" x2="276" y2="224" stroke={c} stroke-width="3" /><circle cx="124" cy="224" r="5" fill="#fff" stroke={c} stroke-width="3" /><circle cx="276" cy="224" r="5" fill="#fff" stroke={c} stroke-width="3" />
+    <g class="head">
+      <ellipse cx="148" cy={ear} rx="9" ry="13" fill="#DDAF8C" /><ellipse cx="252" cy={ear} rx="9" ry="13" fill="#DDAF8C" />
+      <rect x="150" y="72" width="100" height="116" rx="48" fill="#EBC3A2" />
+      {down
+        ? <path d="M147 132 C138 44 262 44 253 132 C238 142 220 128 200 138 C180 128 162 142 147 132Z" fill="#3B332E" />
+        : <path d="M147 112 C140 54 260 54 253 112 C240 96 222 92 200 96 C178 92 160 96 147 112Z" fill="#3B332E" />}
+      {[178, 222].map((x) => (
+        <g>
+          {(state === 'awake' || state === 'blink') && <g class="open"><ellipse cx={x} cy={eye} rx="8" ry="6.5" fill="#fff" /><circle cx={x} cy={eye} r="4.5" fill="#2B2B2B" /></g>}
+          {state !== 'awake' && <path class="shut" d={`M${x - 8} ${eye} q8 6 16 0`} fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round" />}
+          {!down && <rect x={x - 17} y={eye - 14} width="34" height="28" fill="none" stroke={c} stroke-width="2.5" />}
+        </g>
+      ))}
+      {down
+        ? <path d={`M194 ${nose + 8} h12`} stroke="#A56F55" stroke-width="3" stroke-linecap="round" />
+        : <path d={state === 'awake' ? 'M188 160 q12 9 24 0' : 'M192 163 h16'} fill="none" stroke="#A56F55" stroke-width="3" stroke-linecap="round" />}
+      <path d={`M148 ${ear} L178 ${eye} L200 ${nose} L222 ${eye} L252 ${ear}`} fill="none" stroke={c} stroke-width="2.5" />
+      {[[148, ear], [200, nose], [252, ear]].map(([x, y]) => <circle cx={x} cy={y} r="4" fill="#fff" stroke={c} stroke-width="2.5" />)}
+    </g>
+    {state === 'phone' && (
+      <g>
+        <path d="M112 330 C116 290 150 280 178 278" fill="none" stroke="#EBC3A2" stroke-width="22" stroke-linecap="round" /><path d="M288 330 C284 290 250 280 222 278" fill="none" stroke="#EBC3A2" stroke-width="22" stroke-linecap="round" />
+        <rect x="178" y="240" width="44" height="72" rx="8" fill="#26302C" /><rect class="glow" x="183" y="247" width="34" height="56" rx="4" fill="#A9D3E8" />
+        <rect class="box" x="164" y="230" width="72" height="92" fill="none" stroke={c} stroke-width="3.5" />
+      </g>
+    )}
+    {(state === 'nod' || state === 'closed') && <g class="zzz" fill={c} font-family="Inter, sans-serif" font-weight="700"><text x="268" y="102" font-size="20">z</text><text x="286" y="84" font-size="27">z</text><text x="308" y="64" font-size="34">z</text></g>}
+  </svg>
+  {(state === 'nod' || state === 'closed') && <div class="timer"><i></i><span>{state === 'nod' ? '2.5 秒' : '3 秒'}</span></div>}
+  {state === 'blink' && <div class="timer"><em></em><em></em><em></em><em></em><em></em><span>20 秒</span></div>}
+</div>
+
+<style>
+  .scene { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: #E6E1D6; color: #2B2B2B; }
+  .tall { aspect-ratio: 4 / 5; }
+  .status { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 6px 12px; background: var(--c); color: #fff; line-height: 1.5; }
+  .status b { font-size: 15px; }
+  .status span { font-size: 12px; }
+  .tall .status { padding: 10px 14px; }
+  .tall .status b { font-size: 19px; }
+  .tall .status span { font-size: 14px; }
+  svg { flex: 1; min-height: 0; width: 100%; display: block; }
+  .timer { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #fff; font-size: 12px; line-height: 1.4; }
+  .timer span { margin-left: auto; white-space: nowrap; font-weight: 700; }
+  .timer i { flex: 1; height: 6px; border-radius: 3px; background: var(--c); transform-origin: left; }
+  .timer em { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .blink .shut { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .awake .open { transform-box: fill-box; transform-origin: center; animation: wink 4s infinite; }
+    .nod .head { animation: nod 3.5s ease-in-out infinite; }
+    .nod .timer i { animation: fill 3.5s linear infinite; }
+    .closed .timer i { animation: fill 4s linear infinite; }
+    .zzz text { animation: zzz 3.5s ease-in-out infinite; }
+    .zzz text:nth-child(2) { animation-delay: .3s; }
+    .zzz text:nth-child(3) { animation-delay: .6s; }
+    .phone .box { animation: box 2s ease-in-out infinite; }
+    .blink .open { animation: open 1.2s steps(1) infinite; }
+    .blink .shut { animation: shut 1.2s steps(1) infinite; }
+  }
+  @keyframes wink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  @keyframes nod { 0%, 100% { transform: translateY(0); } 60% { transform: translateY(7px); } 70% { transform: translateY(1px); } }
+  @keyframes fill { 0% { transform: scaleX(0); } 72%, 100% { transform: scaleX(1); } }
+  @keyframes zzz { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes box { 50% { opacity: .45; } }
+  @keyframes open { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes shut { 0% { opacity: 0; } 50% { opacity: 1; } }
+</style>

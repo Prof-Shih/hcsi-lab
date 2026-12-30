@@ -1,0 +1,344 @@
+{
+  "iot-big-data": [
+    {
+      "group": 1,
+      "zh": "牌局實驗室：多人德州撲克觀戰辨識與勝率分析系統",
+      "en": "Poker Lab: Card Recognition and Win-Rate Analysis for Multiplayer Texas Hold'em",
+      "hook": "鏡頭往牌桌一拍，六位玩家的牌型與勝率馬上算給觀眾看",
+      "hook_en": "Point a camera at the table and viewers instantly see all six players' hands and odds",
+      "points": [
+        "俯拍鏡頭加上重疊切片，讓 YOLOv8m 在 KNEO Pi 上讀懂 52 種牌角",
+        "兩輪實拍微調，並加入空桌負樣本，修正反光與誤報",
+        "底牌自動鎖定、公共牌連續三次一致才確認，瀏覽器即時計算各家權益"
+      ],
+      "points_en": [
+        "An overhead camera and overlapping tiles let YOLOv8m read 52 card-corner classes on the KNEO Pi",
+        "Two rounds of fine-tuning on real photos, with empty-table negatives, reduce glare errors and false detections",
+        "Hole cards lock automatically, community cards need three matching reads, and the browser computes each player's equity live"
+      ],
+      "stats": [
+        {
+          "num": "35 / 35",
+          "label": "板端回放影像全數正確",
+          "label_en": "replay images fully correct on the board"
+        },
+        {
+          "num": "1.4 s",
+          "label": "每張影像辨識時間（中位數）",
+          "label_en": "median recognition time per image"
+        }
+      ],
+      "slug": "poker",
+      "figures": [
+        {
+          "cap": "觀戰畫面：牌桌實況、公共牌與四位玩家的勝率",
+          "cap_en": "Spectator view: live table, community cards and four players' odds"
+        },
+        {
+          "cap": "六人桌回放：每張牌的牌角都被框出並歸到座位",
+          "cap_en": "Six-player replay: every card corner is boxed and assigned to a seat"
+        },
+        {
+          "cap": "旋轉、曝光與雜訊增強後的訓練圖",
+          "cap_en": "Training images augmented with rotation, exposure and noise",
+          "whole": true
+        },
+        {
+          "cap": "從辨識、確認牌局到計算權益的流程",
+          "cap_en": "From recognition to hand confirmation to equity calculation",
+          "whole": true
+        },
+        {
+          "cap": "攝影機、KNEO Pi 與瀏覽器的系統架構",
+          "cap_en": "System architecture: camera, KNEO Pi and browser",
+          "whole": true
+        }
+      ],
+      "github": "https://github.com/hank10314/PokerPredict"
+    },
+    {
+      "group": 2,
+      "zh": "AI 來點名：KNEO Pi 智慧人像互動點名系統",
+      "en": "AI Check-in: An Interactive Face-Recognition Attendance System on KNEO Pi",
+      "hook": "看鏡頭一眼就完成簽到，影像不離開教室",
+      "hook_en": "One look at the camera and you are checked in, and no image ever leaves the classroom",
+      "points": [
+        "YuNet 找臉、ArcFace 取特徵，全部在邊緣裝置上完成，斷網也能點名",
+        "以度量適配器與雙質心比對，拉開本人與陌生人的分數差距",
+        "大螢幕標籤卡與網頁控制台同步顯示，紀錄可匯出成 CSV"
+      ],
+      "points_en": [
+        "YuNet finds faces and ArcFace extracts features entirely on the edge device, so it works offline",
+        "A metric adapter and dual-centroid matching widen the gap between enrolled students and strangers",
+        "Name cards on the big screen and a web console stay in sync, and records export to CSV"
+      ],
+      "stats": [
+        {
+          "num": "17.8 ms",
+          "label": "NPU 單次人臉特徵推論",
+          "label_en": "per face-feature inference on the NPU"
+        },
+        {
+          "num": "2.7 → 10.8",
+          "label": "優化前後的系統 FPS",
+          "label_en": "system FPS before and after optimization"
+        }
+      ],
+      "slug": "checkin",
+      "figures": [
+        {
+          "cap": "現場配置：USB 鏡頭與網頁控制台（畫面已打碼）",
+          "cap_en": "On-site setup: USB camera and web console (screen pixelated)"
+        },
+        {
+          "cap": "網頁控制台：即時畫面與今日出勤統計（已打碼）",
+          "cap_en": "Web console: live view and today's attendance (pixelated)"
+        },
+        {
+          "cap": "AI 來點名系統架構圖",
+          "cap_en": "AI Check-in system architecture",
+          "whole": true
+        },
+        {
+          "cap": "換模型與校準後，辨識率與誤認率的變化",
+          "cap_en": "Recognition and false-accept rates after changing models and calibrating",
+          "whole": true
+        },
+        {
+          "cap": "接好線的 KNEO Pi 開發板",
+          "cap_en": "The KNEO Pi board, wired up"
+        }
+      ],
+      "github": "https://github.com/Ray-ya/KNEO-Pi-AI-Checkin"
+    },
+    {
+      "group": 3,
+      "zh": "服藥小幫手與 LINE 告警",
+      "en": "Medication Helper with LINE Alerts",
+      "hook": "今天哪一罐藥拿過了？打開 LINE 就知道",
+      "hook_en": "Which medicine did I already take today? Just check LINE",
+      "points": [
+        "鏡頭盯著三個藥罐，記下每次拿走與放回的時間",
+        "自行拍攝訓練圖，把課堂的手寫辨識 CNN 改成辨識藥罐",
+        "重複取用或到期未取，手機會收到 LINE 提醒"
+      ],
+      "points_en": [
+        "A camera watches three bottles and logs each time one is taken or returned",
+        "The handwriting CNN from class was adapted to recognize bottles, using photos the team took",
+        "Repeat or missed doses trigger a LINE alert on the phone"
+      ],
+      "stats": [
+        {
+          "num": "24 / 24",
+          "label": "拿掉標記後的實拍格數全對",
+          "label_en": "test crops correct with markers removed"
+        },
+        {
+          "num": "108 KB",
+          "label": "部署到 NPU 的模型大小",
+          "label_en": "size of the model deployed on the NPU"
+        }
+      ],
+      "slug": "medicine",
+      "figures": [
+        {
+          "cap": "藥罐取用紀錄的監測畫面",
+          "cap_en": "Monitoring screen for the medicine bottle log"
+        },
+        {
+          "cap": "桌面上的實際擺設",
+          "cap_en": "The actual tabletop setup"
+        },
+        {
+          "cap": "空位、在位、手遮與拿走四種情境",
+          "cap_en": "Four situations: empty, in place, hand blocking, and taken"
+        },
+        {
+          "cap": "CNN 的 20 張訓練小圖",
+          "cap_en": "The 20 small training images for the CNN"
+        },
+        {
+          "cap": "手機收到的重複取用與到期未取提醒",
+          "cap_en": "Repeat-dose and missed-dose alerts on the phone",
+          "whole": true
+        }
+      ],
+      "github": "https://github.com/YaoyaoHsu/kneo-medlab"
+    },
+    {
+      "group": 4,
+      "zh": "基於 KNEO Pi 邊緣運算之即時跌倒偵測與互動式 LINE 求救系統",
+      "en": "Real-Time Edge Fall Detection and Interactive LINE SOS Alert System on KNEO Pi",
+      "hook": "跌倒後 15 秒沒有回應，就自動傳 LINE 向家人求救",
+      "hook_en": "No response within 15 seconds of a fall, and the family gets a LINE call for help",
+      "points": [
+        "YOLOv8n-pose 在板端追蹤 17 個人體關鍵點，影像不必上傳雲端",
+        "綜合軀幹傾角、寬高比與重心驟降判斷跌倒",
+        "人沒事的話，舉手或自行起身就能取消警報"
+      ],
+      "points_en": [
+        "YOLOv8n-pose tracks 17 body keypoints on the board, with no video sent to the cloud",
+        "Torso angle, aspect ratio and a sudden drop of the hips are combined to detect a fall",
+        "If the person is fine, raising a hand or standing up cancels the alarm"
+      ],
+      "stats": [
+        {
+          "num": "20.1 FPS",
+          "label": "板端完整推論速度",
+          "label_en": "end-to-end speed on the board"
+        },
+        {
+          "num": "3.86 MB",
+          "label": "量化後的模型大小",
+          "label_en": "model size after quantization"
+        }
+      ],
+      "slug": "fall",
+      "figures": [
+        {
+          "cap": "偵測到跌倒，開始 15 秒求救倒數",
+          "cap_en": "Fall detected: the 15-second SOS countdown starts"
+        },
+        {
+          "cap": "舉起手，警報就取消",
+          "cap_en": "Raising a hand cancels the alarm"
+        },
+        {
+          "cap": "平時的監控畫面",
+          "cap_en": "Normal monitoring"
+        },
+        {
+          "cap": "倒數結束後家人收到的 LINE 通知",
+          "cap_en": "The LINE alert the family receives after the countdown"
+        },
+        {
+          "cap": "跌倒偵測、15 秒倒數與取消機制的狀態圖",
+          "cap_en": "State diagram of fall detection, the 15-second countdown and cancellation",
+          "whole": true
+        }
+      ],
+      "github": "https://github.com/HuaHua8765/FallDetection"
+    },
+    {
+      "group": 5,
+      "zh": "打瞌睡偵測",
+      "en": "Drowsiness Detection",
+      "hook": "同樣是低頭，分得出你在滑手機還是打瞌睡",
+      "hook_en": "Head down either way, but it knows whether you are on your phone or dozing off",
+      "points": [
+        "HRNet 看頭部姿勢、YOLOv5s 找手機、睜閉眼模型看眼睛，三個模型分工",
+        "把兩個 NPU 模型合併成一個檔案，省去數秒的重新載入時間",
+        "看持續時間才下結論，不把短暫動作當成打瞌睡"
+      ],
+      "points_en": [
+        "Three models share the work: HRNet for head pose, YOLOv5s for phones, and an open/closed-eye classifier",
+        "Merging two NPU models into one file avoids reloads that took several seconds",
+        "Decisions depend on duration, so brief movements are not mistaken for dozing"
+      ],
+      "stats": [
+        {
+          "num": "13–18 FPS",
+          "label": "平時的畫面更新率",
+          "label_en": "typical frame rate"
+        },
+        {
+          "num": "21 ms",
+          "label": "HRNet 單張推論時間",
+          "label_en": "HRNet inference time per image"
+        }
+      ],
+      "slug": "drowsy",
+      "figures": [
+        {
+          "scene": [
+            "phone",
+            "nod"
+          ],
+          "cap": "示意圖：同樣低頭，看到手機就是滑手機；沒有手機又持續 2.5 秒，才算打瞌睡",
+          "cap_en": "Illustration: head down with a phone in view means phone use; head down for 2.5 seconds with no phone means dozing"
+        },
+        {
+          "scene": [
+            "awake"
+          ],
+          "cap": "清醒：坐正且眼睛睜開",
+          "cap_en": "Awake: sitting upright with eyes open"
+        },
+        {
+          "scene": [
+            "closed"
+          ],
+          "cap": "打瞌睡：坐正但閉眼連續 3 秒",
+          "cap_en": "Dozing: upright but eyes closed for 3 seconds straight"
+        },
+        {
+          "scene": [
+            "blink"
+          ],
+          "cap": "打瞌睡：20 秒內閉眼 5 次以上",
+          "cap_en": "Dozing: eyes close 5 or more times within 20 seconds"
+        },
+        {
+          "cap": "打瞌睡偵測系統架構圖",
+          "cap_en": "Drowsiness detection system architecture",
+          "whole": true
+        }
+      ]
+    },
+    {
+      "group": 6,
+      "zh": "基於 KNEO Pi 與 YOLOv7-tiny 之 AI 智慧停車場車位即時辨識系統",
+      "en": "Edge AI Parking Space Occupancy Detection Using KNEO Pi and Fine-Tuned YOLOv7-tiny",
+      "hook": "一支監視器就能數出整座停車場還剩幾個空位",
+      "hook_en": "A single surveillance camera counts every free space in the parking lot",
+      "points": [
+        "24 小時自動收集日本與波蘭三座停車場的日夜、雨霧與雪景影像",
+        "以車底位置比對地面車格，避免高車頂蓋住後方空位造成誤判",
+        "板端即時看板、定時統計與 LINE 推播一次到位"
+      ],
+      "points_en": [
+        "Images from three parking lots in Japan and Poland were collected around the clock, in day, night, rain, fog and snow",
+        "Matching the bottom of each car to ground-level spaces avoids errors when tall roofs hide the space behind",
+        "The board runs a live dashboard, scheduled statistics and LINE notifications"
+      ],
+      "stats": [
+        {
+          "num": "95.0%",
+          "label": "板端車位空滿判定準確率",
+          "label_en": "occupancy accuracy on the board"
+        },
+        {
+          "num": "13.95 FPS",
+          "label": "端到端速度，優化後快 2.7 倍",
+          "label_en": "end-to-end speed, 2.7× faster after optimization"
+        }
+      ],
+      "slug": "parking",
+      "figures": [
+        {
+          "cap": "松本機場停車場：綠色為空位、紅色為已停",
+          "cap_en": "Matsumoto Airport parking: green spaces are free, red are occupied"
+        },
+        {
+          "cap": "車頂遮住後方車格，仍判斷正確",
+          "cap_en": "Correct even when a car roof hides the space behind it"
+        },
+        {
+          "cap": "夜間紅外線畫面，微調前後的差別",
+          "cap_en": "Night infrared footage, before and after fine-tuning",
+          "whole": true
+        },
+        {
+          "cap": "波蘭雪夜的賣場停車場",
+          "cap_en": "A store parking lot on a snowy night in Poland"
+        },
+        {
+          "cap": "三座停車場連續 68 小時的佔用率",
+          "cap_en": "Occupancy of three parking lots over 68 hours",
+          "whole": true
+        }
+      ],
+      "github": "https://github.com/moderjou518/ncu-iot-kneo-pi-parking-ai"
+    }
+  ]
+}

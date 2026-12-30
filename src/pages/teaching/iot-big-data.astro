@@ -1,0 +1,181 @@
+---
+// 課程期末專題頁：/teaching/iot-big-data/（資料：src/data/course-projects.json，依各組書面報告整理）
+// 圖檔：public/images/courses/iot-2026-<slug>-<n>.jpg（-s 為縮圖），第 1 張是主圖，順序同 figures。
+// figures 的 whole: true 表示縮圖要完整顯示（流程圖、圖表），不裁切。
+// figures 的 scene 表示改用 DrowsyScene 畫的示意圖，沒有圖檔。
+// 學生姓名、學號不公開，只寫組別；露臉的畫面已打馬賽克或改用示意圖。
+import { u } from '../../lib';
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import DrowsyScene from '../../components/DrowsyScene.astro';
+import { NAV } from '../../config/nav';
+import courses from '../../data/course-projects.json';
+
+interface Project { group: number; slug: string; zh: string; en: string; hook: string; points: string[]; stats: { num: string; label: string }[]; figures: { cap: string; whole?: boolean; scene?: string[] }[]; github?: string }
+const projects: Project[] = courses['iot-big-data'];
+const img = (p: Project, n: number, small = false) => u(`/images/courses/iot-2026-${p.slug}-${n + 1}${small ? '-s' : ''}.jpg`);
+const no = (p: Project) => String(p.group).padStart(2, '0');
+const TINTS = ['#4A685D', '#3E4A5A', '#8A6240', '#7A4438', '#5A4C6B', '#2F5560'];
+---
+<Layout title="物聯網與大數據 期末專題" active={NAV.pi} description="國立中央大學「物聯網與大數據」課程 115 學年第 1 學期期末專題成果與程式碼">
+  <Hero eyebrow="Teaching · Fall 2026" title="物聯網與大數據" lead="修課同學用 KNEO Pi 邊緣 AI 開發板，把生活裡的問題做成能動的系統。這裡是 115 學年第 1 學期的期末專題。" img="/images/courses/iot-2026-hero.jpg" bg="#2F3B36" />
+
+  <section class="wrap intro">
+    <h2 class="h2">期末專題 <small>{projects.length} 組</small></h2>
+    <span class="note">點圖片可以放大，左右鍵切換。</span>
+  </section>
+
+  {projects.map((p, i) => (
+    <section class:list={['proj', { alt: i % 2 === 0 }]} id={`group-${p.group}`} style={`--tint:${TINTS[i % TINTS.length]}`}>
+      <div class="wrap">
+        <header>
+          <span class="no" aria-hidden="true">{no(p)}</span>
+          <div class="head">
+            <span class="group">第 {p.group} 組</span>
+            <h2>{p.zh}</h2>
+            <p class="en">{p.en}</p>
+          </div>
+        </header>
+
+        <div class="main">
+          <figure class="lead">
+            {p.figures[0].scene
+              ? <div class="pair">{p.figures[0].scene.map((s) => <DrowsyScene state={s} tall />)}</div>
+              : <button type="button" class="shot" data-full={img(p, 0)}><img src={img(p, 0)} alt={p.figures[0].cap} loading="lazy" /></button>}
+            <figcaption>{p.figures[0].cap}</figcaption>
+          </figure>
+          <div class="info">
+            <p class="hook">{p.hook}</p>
+            <ul class="points">{p.points.map((t) => <li>{t}</li>)}</ul>
+            <ul class="stats">{p.stats.map((s) => <li><b>{s.num}</b><span>{s.label}</span></li>)}</ul>
+            {p.github && <a class="btn code" href={p.github} target="_blank" rel="noopener">GitHub 程式碼 ↗</a>}
+          </div>
+        </div>
+
+        <div class="gallery">
+          {p.figures.slice(1).map((f, k) => (
+            <figure>
+              {f.scene ? <DrowsyScene state={f.scene[0]} /> : <button type="button" class:list={['shot', 'zoom', { whole: f.whole }]} data-full={img(p, k + 1)}><img src={img(p, k + 1, true)} alt={f.cap} loading="lazy" /></button>}
+              <figcaption>{f.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap foot">
+    <span class="note">內容、數據與圖片皆取自各組的期末書面報告；第 5 組的狀態圖是依報告重新繪製的示意圖。</span>
+    <a href={u('/pi/#teaching')}>← 回到授課</a>
+  </section>
+
+  <dialog class="viewer" aria-label="圖片檢視">
+    <img alt="" />
+    <div class="bar">
+      <button type="button" data-step="-1" aria-label="上一張">←</button>
+      <p></p>
+      <button type="button" data-step="1" aria-label="下一張">→</button>
+      <button type="button" data-close aria-label="關閉">✕</button>
+    </div>
+  </dialog>
+</Layout>
+
+<style>
+  .wrap { max-width: 869px; }
+  .intro { padding-top: 52px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+  .proj { padding: 60px 0; scroll-margin-top: 60px; }
+  .proj.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .proj .wrap { display: flex; flex-direction: column; gap: 25px; }
+  header { display: flex; gap: 20px; align-items: flex-start; }
+  .no { flex: none; font-family: var(--display); font-size: 76px; font-weight: 600; font-variant-numeric: lining-nums; line-height: .8; color: var(--tint); }
+  .head { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .group { font-size: 13px; font-weight: 700; color: var(--accent-ink); }
+  .head h2 { margin: 0; font-family: var(--serif); font-size: 23.5px; line-height: 1.45; text-wrap: balance; }
+  .en { margin: 0; font-family: var(--latin); font-size: 14px; line-height: 1.5; color: var(--muted); }
+  :global(html[lang="en"]) .en { display: none; }
+
+  .main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .proj:not(.alt) .lead { order: 2; }
+  .proj:not(.alt) .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  figure { margin: 0; min-width: 0; }
+  .lead { position: relative; }
+  .lead .shot { position: relative; box-shadow: -12px 12px 0 var(--tint); }
+  .proj:not(.alt) .lead .shot { box-shadow: 12px 12px 0 var(--tint); }
+  .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .shot img { width: 100%; height: auto; }
+  figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .lead .shot + figcaption { margin-top: 22px; }
+  .info { display: flex; flex-direction: column; gap: 14px; }
+  .hook { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.6; }
+  .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .points li { position: relative; padding-left: 18px; }
+  .points li::before { content: ''; position: absolute; left: 0; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--tint); }
+  .stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stats li { display: flex; flex-direction: column; gap: 4px; }
+  .stats b { font-family: var(--latin); font-size: 22.5px; line-height: 1.2; white-space: nowrap; }
+  .stats span { font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .code { align-self: flex-start; min-height: 44px; font-size: 14px; background: var(--tint); color: #fff; }
+  .code:hover { color: #fff; filter: brightness(1.12); }
+  :root[data-theme="dark"] .no { color: color-mix(in srgb, var(--tint) 55%, #fff); }
+  :root[data-theme="dark"] .points li::before { background: color-mix(in srgb, var(--tint) 55%, #fff); }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gallery .shot { aspect-ratio: 4 / 3; }
+  .gallery .shot img { height: 100%; object-fit: cover; }
+  .gallery .whole img { object-fit: contain; padding: 8px; }
+  .foot { padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; }
+
+  .viewer { width: min(1200px, calc(100% - 24px)); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: #F2EFE8; }
+  .viewer::backdrop { background: rgba(15,18,16,.92); }
+  .viewer[open] { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .viewer img { max-width: 100%; max-height: calc(100dvh - 130px); min-height: 0; width: auto; height: auto; border-radius: 8px; background: #fff; }
+  .bar { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 10px; }
+  .bar p { flex: 1; margin: 0; text-align: center; font-size: 15px; line-height: 1.5; }
+  .bar button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: inherit; font-size: 17px; cursor: pointer; }
+  .bar button:hover { background: rgba(255,255,255,.14); }
+
+  @media (max-width: 767px) {
+    .intro { padding-top: 40px; padding-bottom: 32px; }
+    .proj { padding: 43px 0; }
+    header { gap: 14px; }
+    .no { font-size: 49px; }
+    .head h2 { font-size: 19px; }
+    .main, .proj:not(.alt) .main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .proj:not(.alt) .lead { order: 0; }
+    .lead .shot, .proj:not(.alt) .lead .shot { box-shadow: 0 8px 0 var(--tint); }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  }
+</style>
+
+<script>
+  // 點圖放大：同一組的圖可用左右鍵或按鈕切換
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const big = viewer.querySelector('img')!;
+  const cap = viewer.querySelector('p')!;
+  let set: HTMLButtonElement[] = [];
+  let at = 0;
+  const show = (n: number) => {
+    at = (n + set.length) % set.length;
+    const text = set[at].closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+    big.src = set[at].dataset.full!;
+    big.alt = text;
+    cap.textContent = text;
+  };
+  document.querySelectorAll<HTMLButtonElement>('.shot').forEach((b) => b.addEventListener('click', () => {
+    set = [...b.closest('.proj')!.querySelectorAll<HTMLButtonElement>('.shot')];
+    show(set.indexOf(b));
+    viewer.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => { s.hidden = set.length < 2; });
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const step = t.closest<HTMLElement>('[data-step]');
+    if (step) show(at + Number(step.dataset.step));
+    else if (t === viewer || t.closest('[data-close]')) viewer.close();
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+</script>

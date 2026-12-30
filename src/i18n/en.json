@@ -730,6 +730,30 @@
     "依主題篩選": "Filter by area"
   },
 
+  "page_teaching": {
+    "物聯網與大數據 期末專題": "IoT and Big Data Analysis: Final Projects",
+    "物聯網與大數據": "Internet of Things and Big Data Analysis",
+    "國立中央大學「物聯網與大數據」課程 115 學年第 1 學期期末專題成果與程式碼": "Final project results and code from the Internet of Things and Big Data Analysis course at National Central University, Fall 2026",
+    "修課同學用 KNEO Pi 邊緣 AI 開發板，把生活裡的問題做成能動的系統。這裡是 115 學年第 1 學期的期末專題。": "Students used the KNEO Pi edge AI board to turn everyday problems into working systems. These are the final projects from Fall 2026.",
+    "期末專題": "Final projects",
+    "清醒": "Awake",
+    "滑手機": "On phone",
+    "打瞌睡": "Dozing",
+    "眼睛睜開": "Eyes open",
+    "偵測到手機": "Phone detected",
+    "沒有手機": "No phone",
+    "一直閉眼": "Eyes closed",
+    "頻繁閉眼": "Frequent blinks",
+    "2.5 秒": "2.5 s",
+    "3 秒": "3 s",
+    "20 秒": "20 s",
+    "圖片檢視": "Image viewer",
+    "點圖片可以放大，左右鍵切換。": "Click an image to enlarge it; use the arrow keys to browse.",
+    "GitHub 程式碼 ↗": "Code on GitHub ↗",
+    "內容、數據與圖片皆取自各組的期末書面報告；第 5 組的狀態圖是依報告重新繪製的示意圖。": "All text, figures and images are drawn from each team's final written report; Team 5's state illustrations were redrawn from its report.",
+    "← 回到授課": "← Back to teaching",
+    "115 學年第 1 學期 · 看 6 組期末專題 →": "Fall 2026 · See 6 final projects →"
+  },
   "work_detail": {
     "想解決什麼問題": "The problem",
     "怎麼做": "How it works",
@@ -769,6 +793,7 @@
   },
 
   "patterns": [
+    { "zh": "^第 (\\d+) 組$", "en": "Team $1" },
     { "zh": "^(.+) · HCSI Lab$", "en": "$1 · HCSI Lab" },
     { "zh": "^(.+) 介紹$", "en": "About $1" },
     { "zh": "^(.+) 的頭像$", "en": "$1's photo" },

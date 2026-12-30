@@ -3,6 +3,7 @@
 import en from './en.json';
 import undergrad from '../data/undergrad-projects.json';
 import details from '../data/project-details.json';
+import courses from '../data/course-projects.json';
 
 export type Pattern = { zh: string; en: string };
 export type Dict = { lang: string; label: string; back: string; strings: Record<string, string>; patterns: Pattern[] };
@@ -48,9 +49,15 @@ const detailTexts = () => {
   return out;
 };
 
+// 課程期末專題（course-projects.json）：中文欄位旁都有英文，直接配對
+const courseTexts = () => Object.fromEntries(Object.values(courses).flat().flatMap((p) => [
+  [p.zh, p.en], [p.hook, p.hook_en],
+  ...p.points.map((t, i) => [t, p.points_en[i]]), ...p.stats.map((s) => [s.label, s.label_en]), ...p.figures.map((f) => [f.cap, f.cap_en]),
+].map(([zh, en]) => [norm(zh), en])));
+
 export function buildDict(locale: Locale): Dict {
   const src = LOCALES[locale] as unknown as Record<string, unknown> & { _meta: { html_lang: string; label: string; switch_to_source_label: string }; patterns: Pattern[] };
   // 先檢查 pattern 都是合法的正規表示式，壞掉就讓建置失敗
   for (const p of src.patterns) new RegExp(p.zh);
-  return { lang: src._meta.html_lang, label: src._meta.label, back: src._meta.switch_to_source_label, strings: { ...flatten(src, {}), ...projectTitles(), ...termTexts(), ...detailTexts() }, patterns: src.patterns };
+  return { lang: src._meta.html_lang, label: src._meta.label, back: src._meta.switch_to_source_label, strings: { ...flatten(src, {}), ...projectTitles(), ...termTexts(), ...detailTexts(), ...courseTexts() }, patterns: src.patterns };
 }
