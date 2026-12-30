@@ -135,6 +135,30 @@ const TINTS = ['#4A685D', '#3E4A5A', '#8A6240', '#7A4438', '#5A4C6B', '#2F5560']
   .bar button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: inherit; font-size: 17px; cursor: pointer; }
   .bar button:hover { background: rgba(255,255,255,.14); }
 
+  /* 桌機：瀏覽器 100% 時一組能完整放進一個畫面 */
+  @media (min-width: 768px) {
+    .wrap { max-width: 818px; }
+    .proj { padding: 38px 0; scroll-margin-top: 50px; }
+    .proj .wrap { gap: 18px; }
+    .no { font-size: 64px; }
+    .head { gap: 2px; }
+    .head h2 { font-size: 21px; }
+    .en { font-size: 13px; }
+    .main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
+    .proj:not(.alt) .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .info { gap: 10px; }
+    .hook { font-size: 17px; line-height: 1.5; }
+    .points { gap: 4px; font-size: 13.5px; line-height: 1.6; }
+    .stats b { font-size: 20px; }
+    .stats li { gap: 2px; }
+    .code { min-height: 38px; padding-top: 6px; padding-bottom: 6px; }
+    .lead .shot { box-shadow: -9px 9px 0 var(--tint); }
+    .proj:not(.alt) .lead .shot { box-shadow: 9px 9px 0 var(--tint); }
+    .lead .shot + figcaption { margin-top: 16px; }
+    figcaption { margin-top: 6px; line-height: 1.5; }
+    .gallery .shot, .gallery :global(.scene) { aspect-ratio: 3 / 2; }
+  }
+
   @media (max-width: 767px) {
     .intro { padding-top: 40px; padding-bottom: 32px; }
     .proj { padding: 43px 0; }

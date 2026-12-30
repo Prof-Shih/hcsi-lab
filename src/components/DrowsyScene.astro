@@ -63,6 +63,7 @@ const eye = down ? 150 : 124, nose = down ? 170 : 142, ear = down ? 128 : 128;
   .tall .status span { font-size: 14px; }
   svg { flex: 1; min-height: 0; width: 100%; display: block; }
   .timer { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #fff; font-size: 12px; line-height: 1.4; }
+  .scene:not(.tall) .timer { bottom: 5px; padding: 2px 10px; }
   .timer span { margin-left: auto; white-space: nowrap; font-weight: 700; }
   .timer i { flex: 1; height: 6px; border-radius: 3px; background: var(--c); transform-origin: left; }
   .timer em { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
